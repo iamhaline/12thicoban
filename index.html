@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chuyên Đề 3: 12 Thì Động Từ Cơ Bản</title>
+  <!-- Google Font Quicksand hỗ trợ tiếng Việt mượt mà -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tone.js cho hiệu ứng âm thanh nhẹ nhàng khi làm đúng -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <!-- Canvas Confetti cho hiệu ứng ăn mừng -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Quicksand', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FBF9F6',
+            mint: { light: '#E6F7F2', DEFAULT: '#A7E2CE', dark: '#2F856B' },
+            sky: { light: '#EBF5FF', DEFAULT: '#B3D9FF', dark: '#2B6CB0' },
+            lavender: { light: '#F3EEFF', DEFAULT: '#D1C1F7', dark: '#6B46C1' },
+            blush: { light: '#FFF0F3', DEFAULT: '#FFC2D1', dark: '#B83254' },
+            peach: { light: '#FFF4E6', DEFAULT: '#FFD8A8', dark: '#C05621' },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FBF9F6;
+      color: #374151;
+      font-family: 'Quicksand', sans-serif;
+    }
+    /* Thanh cuộn tùy chỉnh mềm mại */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FBF9F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D1C1F7;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B79FF4;
+    }
+    /* Hiệu ứng chuyển tab mượt */
+    .fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Tooltip cho icon gợi nhớ ở phần Active Recall */
+    .icon-tooltip-wrapper {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .icon-tooltip-wrapper .icon-tooltip {
+      visibility: hidden;
+      opacity: 0;
+      position: absolute;
+      bottom: 125%;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #374151;
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 40;
+      pointer-events: none;
+    }
+    .icon-tooltip-wrapper:hover .icon-tooltip,
+    .icon-tooltip-wrapper:focus-within .icon-tooltip,
+    .icon-tooltip-wrapper.active .icon-tooltip {
+      visibility: visible;
+      opacity: 1;
+      transform: translateX(-50%) translateY(-2px);
+    }
+    /* Ổn định ô input điền từ */
+    .recall-input {
+      transition: all 0.2s ease;
+      border-bottom: 2px dashed #A78BFA;
+      background-color: #F8F6FF;
+    }
+    .recall-input:focus {
+      outline: none;
+      border-bottom-style: solid;
+      border-bottom-color: #7C3AED;
+      background-color: #ffffff;
+      box-shadow: 0 4px 10px rgba(124, 58, 237, 0.1);
+    }
+    .recall-input.correct {
+      border-color: #10B981 !important;
+      background-color: #ECFDF5 !important;
+      color: #065F46 !important;
+    }
+    .recall-input.incorrect {
+      border-color: #F43F5E !important;
+      background-color: #FFF1F2 !important;
+      color: #9F1239 !important;
+    }
+    /* Card mềm mại */
+    .pastel-card {
+      background: #FFFFFF;
+      border-radius: 24px;
+      box-shadow: 0 8px 24px rgba(149, 157, 165, 0.08);
+      border: 1px solid rgba(209, 193, 247, 0.28);
+    }
+    /* Ẩn sidebar trên mobile khi đóng */
+    #sidebar-backdrop {
+      transition: opacity 0.25s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row">
+
+  <!-- Backdrop cho mobile sidebar -->
+  <div id="sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-gray-900/25 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+
+  <!-- Thanh điều hướng bên trái (Sidebar) -->
+  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 sm:w-80 bg-white/95 backdrop-blur border-r border-lavender/40 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 shadow-xl lg:shadow-none">
+    <!-- Logo & Tiêu đề -->
+    <div class="p-5 border-b border-lavender/30 bg-gradient-to-br from-lavender-light via-white to-mint-light">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-lavender-dark to-pink-400 text-white flex items-center justify-center text-2xl shadow-md">
+            📘
+          </div>
+          <div>
+            <h1 class="text-base font-bold text-gray-800 leading-tight">Chuyên Đề 3</h1>
+            <p class="text-xs font-semibold text-lavender-dark">12 Thì Động Từ Cơ Bản</p>
+          </div>
+        </div>
+        <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-2 rounded-xl hover:bg-gray-100 text-gray-500" aria-label="Đóng menu">
+          ✕
+        </button>
+      </div>
+
+      <!-- Thanh tiến độ học tập -->
+      <div class="mt-4 bg-white/80 rounded-2xl p-3 border border-lavender/30">
+        <div class="flex justify-between items-center text-xs font-bold mb-1.5">
+          <span class="text-gray-600">🌟 Tiến độ hoàn thành</span>
+          <span id="overall-progress-text" class="text-mint-dark">0 / 15</span>
+        </div>
+        <div class="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden">
+          <div id="overall-progress-bar" class="h-full bg-gradient-to-r from-mint-dark via-teal-400 to-sky-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Danh sách 12 thì + 3 Revision -->
+    <nav id="topic-list" class="flex-1 overflow-y-auto p-3 space-y-1.5"></nav>
+
+    <!-- Nút cài lại tiến độ -->
+    <div class="p-3 border-t border-lavender/30 bg-cream/60">
+      <button onclick="confirmResetProgress()" class="w-full py-2 px-3 rounded-xl text-xs font-bold text-gray-500 hover:text-blush-dark hover:bg-blush-light transition flex items-center justify-center gap-1.5">
+        <span>🔄</span> Đặt lại tiến độ học
+      </button>
+    </div>
+  </aside>
+
+  <!-- Khu vực nội dung chính -->
+  <main class="flex-1 flex flex-col min-w-0">
+    <!-- Top bar trên mobile -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-lavender/30 px-4 py-3 flex items-center justify-between lg:hidden shadow-sm">
+      <button onclick="toggleMobileSidebar(true)" class="p-2 rounded-xl bg-lavender-light text-lavender-dark font-bold flex items-center gap-2 text-sm">
+        <span>☰</span> Danh mục
+      </button>
+      <div class="text-sm font-bold text-gray-800 truncate px-2" id="mobile-header-title">12 Thì Cơ Bản</div>
+      <div class="text-xs font-bold text-mint-dark bg-mint-light px-2.5 py-1 rounded-full" id="mobile-progress-badge">0/15</div>
+    </header>
+
+    <!-- Nội dung bài học -->
+    <div class="flex-1 p-4 sm:p-6 lg:p-8 max-w-5xl w-full mx-auto">
+      <!-- Banner tiêu đề mục hiện tại -->
+      <div id="topic-hero" class="rounded-3xl p-5 sm:p-7 mb-6 bg-gradient-to-r from-sky-light via-lavender-light to-blush-light border border-white shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-4">
+          <div id="hero-icon" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white shadow-sm flex items-center justify-center text-3xl sm:text-4xl shrink-0">
+            ⏰
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span id="hero-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/80 text-lavender-dark shadow-xs">Nhóm Hiện Tại</span>
+              <span id="hero-done-badge" class="hidden text-xs font-bold px-2.5 py-0.5 rounded-full bg-mint-light text-mint-dark">✓ Đã hoàn thành</span>
+            </div>
+            <h2 id="hero-title" class="text-xl sm:text-2xl font-bold text-gray-800">I. Thì hiện tại đơn</h2>
+            <p id="hero-subtitle" class="text-sm font-medium text-gray-600">The Present Simple Tense</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 self-end sm:self-center">
+          <button id="sound-toggle-btn" onclick="toggleSound()" class="px-3 py-2 rounded-xl bg-white/80 hover:bg-white text-xs font-bold text-gray-600 shadow-xs transition flex items-center gap-1.5" title="Bật/Tắt âm thanh">
+            <span id="sound-icon">🔔</span> <span class="hidden sm:inline">Âm thanh</span>
+          </button>
+          <button onclick="toggleMarkComplete()" id="mark-complete-btn" class="px-4 py-2 rounded-xl bg-white hover:bg-mint-light text-mint-dark text-xs font-bold shadow-xs border border-mint/60 transition">
+            ✓ Đánh dấu xong
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Tab Chuyển chế độ học -->
+      <div id="tabs-bar" class="flex flex-wrap gap-2 mb-6 bg-white p-1.5 rounded-2xl shadow-sm border border-lavender/30 w-fit">
+        <button data-tab="theory" onclick="switchTab('theory')" class="tab-btn px-4 sm:px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <span>📖</span> Lý thuyết
+        </button>
+        <button data-tab="recall" onclick="switchTab('recall')" class="tab-btn px-4 sm:px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <span>🧠</span> Luyện nhớ (Điền từ)
+        </button>
+        <button data-tab="exercise" onclick="switchTab('exercise')" class="tab-btn px-4 sm:px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <span>✍️</span> Bài tập áp dụng
+        </button>
+      </div>
+
+      <!-- Khu vực render nội dung Tab -->
+      <div id="tab-content" class="fade-in"></div>
+
+      <!-- Điều hướng Trước / Tiếp theo -->
+      <div class="mt-8 pt-6 border-t border-lavender/30 flex items-center justify-between gap-4">
+        <button id="prev-topic-btn" onclick="navigateTopic(-1)" class="px-4 py-2.5 rounded-2xl bg-white hover:bg-lavender-light border border-lavender/40 text-sm font-bold text-gray-700 transition flex items-center gap-2 shadow-xs disabled:opacity-40 disabled:pointer-events-none">
+          <span>←</span> <span id="prev-topic-label">Bài trước</span>
+        </button>
+        <button id="next-topic-btn" onclick="navigateTopic(1)" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-lavender-dark to-purple-500 hover:opacity-95 text-sm font-bold text-white transition flex items-center gap-2 shadow-md disabled:opacity-40 disabled:pointer-events-none">
+          <span id="next-topic-label">Bài tiếp theo</span> <span>→</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Hộp thoại thông báo / xác nhận tùy chỉnh (thay thế alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-gray-900/30 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl border border-lavender/40 text-center">
+      <div class="text-4xl mb-3" id="modal-icon">💭</div>
+      <h3 class="text-lg font-bold text-gray-800 mb-2" id="modal-title">Xác nhận</h3>
+      <p class="text-sm text-gray-600 mb-5" id="modal-desc">Bạn có chắc chắn muốn đặt lại toàn bộ tiến độ học tập không?</p>
+      <div class="flex gap-3 justify-center">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-sm font-bold text-gray-700 transition">Hủy</button>
+        <button id="modal-confirm-btn" class="px-4 py-2 rounded-xl bg-blush-dark hover:opacity-90 text-sm font-bold text-white transition">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       DỮ LIỆU ĐẦY ĐỦ: CHUYÊN ĐỀ 3 - 12 THÌ ĐỘNG TỪ + 3 REVISION TỔNG HỢP
+       ===================================================================== */
+    const TOPICS = [
+      // -------------------- 1. PRESENT SIMPLE --------------------
+      {
+        id: 'present-simple',
+        group: 'Hiện tại',
+        groupColor: 'mint',
+        icon: '🔄',
+        title: 'I. Thì hiện tại đơn',
+        subtitle: 'The Present Simple Tense',
+        isRevision: false,
+        theory: {
+          usages: [
+            { icon: '🔄', title: 'Hành động thường xuyên, lặp đi lặp lại ở hiện tại', en: 'I go to school by bus every day.', vi: 'Hằng ngày tôi đến trường bằng xe buýt.' },
+            { icon: '☕', title: 'Diễn tả thói quen', en: 'My sister often sleeps late at night and gets up late in the next morning.', vi: 'Chị gái tôi thường thức khuya và ngủ dậy muộn vào sáng hôm sau.' },
+            { icon: '🌍', title: 'Chân lí, sự thật hiển nhiên', en: 'The Earth moves around the Sun.', vi: 'Trái Đất quay quanh Mặt Trời.' },
+            { icon: '🗓️', title: 'Thời gian biểu, lịch trình cố định', en: 'The plane takes off at 3 p.m this afternoon.', vi: 'Chiếc máy bay cất cánh lúc 3 giờ chiều nay.' },
+            { icon: '💼', title: 'Nghề nghiệp', en: 'My mother is a doctor in a big hospital.', vi: 'Mẹ tôi là bác sĩ trong một bệnh viện lớn.' },
+            { icon: '🏠', title: 'Nguồn gốc, xuất xứ', en: 'I come from Thai Nguyen city.', vi: 'Tôi đến từ thành phố Thái Nguyên.' },
+            { icon: '💬', title: 'Bình phẩm', en: 'She is not only beautiful but also intelligent.', vi: 'Cô ấy không những xinh đẹp mà còn thông minh.' },
+            { icon: '❤️', title: 'Sở thích', en: 'I love walking in the rain because it gives me a pleasure.', vi: 'Tôi thích đi bộ dưới trời mưa vì nó cho tôi sự dễ chịu.' },
+          ],
+          formulas: [
+            { type: '➕ Khẳng định (Động từ thường)', formula: 'I/we/you/they + V(nguyên dạng) | He/she/it + V(s/es)' },
+            { type: '➕ Khẳng định (To be)', formula: 'S + am / is / are + ...' },
+            { type: '➖ Phủ định', formula: 'S + do/does + not + V(nguyên dạng) (don\'t / doesn\'t)' },
+            { type: '❓ Nghi vấn', formula: 'Do/Does + S + V(nguyên dạng)?' },
+          ],
+          notes: [
+            'Thêm "-es" nếu động từ tận cùng là: o, s, ss, ch, sh, x, z (ví dụ: watch → watches, wash → washes, go → goes).',
+            'Tận cùng là "-y": trước y là nguyên âm thì thêm -s (play → plays); trước y là phụ âm thì đổi y → ies (cry → cries, study → studies).',
+            'Động từ "have": với I/số nhiều giữ nguyên "have"; với số ít đổi thành "has".',
+          ],
+          signals: ['always (luôn luôn)', 'usually (thường xuyên)', 'often', 'frequently', 'sometimes (thỉnh thoảng)', 'seldom / rarely / hardly (hiếm khi)', 'never', 'every day/week/month/year', 'once/twice/three times a day/week...'],
+        },
+        recall: {
+          easy: [
+            {
+              text: 'Hành động thường xuyên xảy ra, lặp đi lặp lại dùng với trạng từ ___',
+              blanks: [{ answer: 'always', icon: '🔄', tip: 'Trạng từ tần suất chỉ "luôn luôn"' }],
+            },
+            {
+              text: 'Công thức khẳng định ngôi số ít (He/She/It): S + ___',
+              blanks: [{ answer: 'V(s/es)', icon: '➕', tip: 'Động từ thêm s hoặc es' }],
+            },
+            {
+              text: 'Phủ định với động từ thường ta mượn trợ động từ ___ hoặc does.',
+              blanks: [{ answer: 'do', icon: '➖', tip: 'Trợ động từ cho I/we/you/they' }],
+            },
+            {
+              text: 'Với động từ "have", chủ ngữ số ít đổi thành ___',
+              blanks: [{ answer: 'has', icon: '👤', tip: 'Dạng số ít của have' }],
+            },
+          ],
+          medium: [
+            {
+              text: 'Câu phủ định với động từ thường: ___',
+              blanks: [{ answer: 'S + do/does + not + V', icon: '➖', tip: 'Cấu trúc phủ định đầy đủ với trợ động từ' }],
+            },
+            {
+              text: 'Động từ thêm -es nếu tận cùng là ___',
+              blanks: [{ answer: 'ss, ch, sh, o', icon: '✍️', tip: '4 đuôi phổ biến cần nhớ trong tài liệu' }],
+            },
+            {
+              text: 'Nếu trước -y là phụ âm, ta đổi ___',
+              blanks: [{ answer: 'y thành ies', icon: '🔤', tip: 'Ví dụ: study -> studies' }],
+            },
+          ],
+          hard: [
+            {
+              text: 'Thì hiện tại đơn dùng để diễn tả ___ như "The Earth moves around the Sun".',
+              blanks: [{ answer: 'chân lí, sự thật hiển nhiên', icon: '🌍', tip: 'Những điều luôn đúng trong tự nhiên' }],
+            },
+            {
+              text: 'Dùng để nói về ___ đã được cố định như giờ tàu, máy bay cất cánh.',
+              blanks: [{ answer: 'thời gian biểu, chương trình', icon: '🗓️', tip: 'Lịch trình cố định không đổi' }],
+            },
+            {
+              text: 'Công thức câu nghi vấn đầy đủ với động từ thường: ___',
+              blanks: [{ answer: 'Do/Does + S + V (nguyên dạng)?', icon: '❓', tip: 'Đảo trợ động từ lên đầu câu hỏi' }],
+            },
+          ],
+        },
+        exercises: [
+          { q: 'He (go) ___ to school every day.', answer: 'goes', hint: 'Dấu hiệu "every day" → Hiện tại đơn. Chủ ngữ "He" (số ít) + tận cùng là -o nên thêm -es.', explain: 'goes, do chủ ngữ là ngôi thứ ba số ít "He". (Hằng ngày anh ấy đi học.)' },
+          { q: 'She (come) ___ from Germany.', answer: 'comes', hint: 'Diễn tả nguồn gốc, xuất xứ → Hiện tại đơn. Chủ ngữ "She" (số ít).', explain: 'comes, do chủ ngữ là ngôi thứ ba số ít "She". (Cô ấy đến từ Đức.)' },
+          { q: 'My parents usually (go) ___ to work by car.', answer: 'go', hint: 'Dấu hiệu "usually". "My parents" là số nhiều (They) → V nguyên dạng.', explain: 'go, do chủ ngữ là số nhiều "My parents". (Bố mẹ tôi thường đi làm bằng ô tô.)' },
+          { q: 'We (watch) ___ TV every night.', answer: 'watch', hint: 'Dấu hiệu "every night". Chủ ngữ "We" (số nhiều) → giữ nguyên động từ.', explain: 'watch, do chủ ngữ là ngôi thứ nhất số nhiều "We".' },
+          { q: 'He (be) ___ in Ca Mau.', answer: 'is', hint: 'Động từ to be với chủ ngữ số ít "He".', explain: 'is, do chủ ngữ là ngôi thứ ba số ít "He".' },
+          { q: 'They (be) ___ students.', answer: 'are', hint: 'Động từ to be với chủ ngữ số nhiều "They".', explain: 'are, do chủ ngữ là số nhiều "They".' },
+          { q: 'She (wash) ___ her clothes every Sunday.', answer: 'washes', hint: 'Dấu hiệu "every Sunday". Tận cùng là -sh nên thêm -es với "She".', explain: 'washes, do chủ ngữ "She" số ít và động từ tận cùng là -sh.' },
+          { q: 'She (study) ___ English every day.', answer: 'studies', hint: 'Trước -y là phụ âm "d" → đổi y thành ies với "She".', explain: 'studies, do chủ ngữ số ít "She".' },
+          { q: 'What time ___ Mary usually (get) ___ up every morning?', answer: 'does/get', hint: 'Câu hỏi hiện tại đơn với chủ ngữ số ít "Mary" (mượn does, động từ chính nguyên dạng). Ngăn cách bằng dấu "/".', explain: 'does/get, do chủ ngữ là ngôi thứ ba số ít "Mary".' },
+          { q: 'She (not wash) ___ her clothes every weekend.', answer: "doesn't wash", hint: 'Câu phủ định với "She" → dùng doesn\'t + V nguyên dạng.', explain: "doesn't wash (hoặc does not wash), do chủ ngữ số ít." },
+          { q: '___ they (be) teachers?', answer: 'Are', hint: 'Câu hỏi với to be và chủ ngữ số nhiều "they".', explain: 'Are, do chủ ngữ là số nhiều "they".' },
+          { q: 'It (not be) ___ often cold in summer.', answer: 'is not', hint: 'Câu phủ định to be với "It" (nhận cả "is not" hoặc "isn\'t").', explain: 'is not (hoặc isn\'t), do chủ ngữ là ngôi thứ ba số ít "It".' },
+        ],
+      },
+
+      // -------------------- 2. PRESENT CONTINUOUS --------------------
+      {
+        id: 'present-continuous',
+        group: 'Hiện tại',
+        groupColor: 'mint',
+        icon: '⏳',
+        title: 'II. Thì hiện tại tiếp diễn',
+        subtitle: 'The Present Continuous Tense',
+        isRevision: false,
+        theory: {
+          usages: [
+            { icon: '🕒', title: 'Hành động đang xảy ra tại thời điểm nói', en: 'They are learning English at the moment.', vi: 'Hiện tại họ đang học tiếng Anh.' },
+            { icon: '📅', title: 'Hành động sắp xảy ra trong tương lai gần (kế hoạch đã lên lịch)', en: 'We are having a big birthday party next weekend.', vi: 'Chúng tôi sẽ có một bữa tiệc sinh nhật lớn vào cuối tuần tới.' },
+            { icon: '😤', title: 'Hành động lặp đi lặp lại gây bực mình (dùng với always, continually)', en: '"You are always coming late" said the teacher.', vi: 'Giáo viên nói: "Em lúc nào cũng đi muộn."' },
+            { icon: '🔀', title: 'Diễn tả sự thay đổi của thói quen', en: 'I often have bread for breakfast but today I am having cakes and milk.', vi: 'Bữa sáng tôi thường ăn bánh mì nhưng hôm nay tôi lại ăn bánh ngọt và sữa.' },
+          ],
+          formulas: [
+            { type: '➕ Khẳng định', formula: 'S + am/is/are + V-ing' },
+            { type: '➖ Phủ định', formula: 'S + am/is/are + not + V-ing' },
+            { type: '❓ Nghi vấn', formula: 'Am/Is/Are + S + V-ing?' },
+          ],
+          notes: [
+            'Tận cùng là 1 chữ "e": bỏ e thêm -ing (come → coming, write → writing). Tận cùng là 2 chữ "e": giữ nguyên (see → seeing).',
+            '1 âm tiết, tận cùng 1 phụ âm trước 1 nguyên âm: gấp đôi phụ âm cuối (get → getting, sit → sitting, stop → stopping).',
+            '2 âm tiết: trọng âm 1 chỉ thêm -ing (open → opening); trọng âm 2 gấp đôi phụ âm cuối (begin → beginning).',
+            'Tận cùng là "ie": đổi "ie" → "y" rồi thêm -ing (lie → lying, die → dying).',
+          ],
+          signals: ['now (bây giờ)', 'right now (ngay bây giờ)', 'at the moment (lúc này)', 'at present (hiện tại)', 'at + giờ cụ thể ở hiện tại', 'Look! (Nhìn kìa!)', 'Listen! (Hãy nghe này!)', 'Keep silent! / Be quiet!'],
+        },
+        recall: {
+          easy: [
+            { text: 'Công thức khẳng định hiện tại tiếp diễn: S + am/is/are + ___', blanks: [{ answer: 'V-ing', icon: '🏃', tip: 'Dạng động từ thêm đuôi -ing' }] },
+            { text: 'Trạng từ chỉ "lúc này": at the ___', blanks: [{ answer: 'moment', icon: '🕒', tip: 'Cụm từ phổ biến chỉ hiện tại' }] },
+            { text: 'Với động từ tận cùng là "ie", ta đổi thành ___ rồi thêm -ing.', blanks: [{ answer: 'y', icon: '🔤', tip: 'Ví dụ: lie -> lying' }] },
+          ],
+          medium: [
+            { text: 'Diễn tả sự phàn nàn, bực mình ta dùng kèm trạng từ ___', blanks: [{ answer: 'always, continually', icon: '😤', tip: 'Thường đứng giữa be và V-ing' }] },
+            { text: 'Câu phủ định hiện tại tiếp diễn: ___', blanks: [{ answer: 'S + am/is/are + not + V-ing', icon: '➖', tip: 'Thêm not ngay sau to be' }] },
+            { text: 'Ba động từ mệnh lệnh thường đứng đầu câu làm dấu hiệu: ___', blanks: [{ answer: 'Look! Listen! Keep silent!', icon: '👀', tip: 'Kêu gọi chú ý ngay lúc nói' }] },
+          ],
+          hard: [
+            { text: 'Cách dùng đầu tiên: diễn tả hành động ___', blanks: [{ answer: 'đang xảy ra tại thời điểm nói', icon: '🕒', tip: 'Xảy ra ngay lúc chúng ta đang nói chuyện' }] },
+            { text: 'Với động từ 2 âm tiết có trọng âm rơi vào âm tiết thứ hai, ta phải ___ trước khi thêm -ing.', blanks: [{ answer: 'gấp đôi phụ âm cuối', icon: '✍️', tip: 'Ví dụ: begin -> beginning' }] },
+          ],
+        },
+        exercises: [
+          { q: 'He (watch) ___ TV right now.', answer: 'is watching', hint: 'Dấu hiệu "right now" → Hiện tại tiếp diễn. Chủ ngữ "He" đi với "is".', explain: 'is watching (Anh ấy đang xem TV ngay bây giờ.)' },
+          { q: 'At present they (sit) ___ in the class.', answer: 'are sitting', hint: 'Dấu hiệu "At present". Động từ "sit" 1 âm tiết nên gấp đôi chữ "t".', explain: 'are sitting (Hiện tại họ đang ngồi trong lớp.)' },
+          { q: 'Look! Peter (play) ___ football in the schoolyard.', answer: 'is playing', hint: 'Có "Look!" đầu câu → Hiện tại tiếp diễn.', explain: 'is playing (Nhìn kìa! Peter đang đá bóng ở sân trường.)' },
+          { q: 'Be quiet! The baby (sleep) ___ .', answer: 'is sleeping', hint: '"Be quiet!" → hành động đang diễn ra lúc nói.', explain: 'is sleeping (Hãy im lặng! Em bé đang ngủ.)' },
+          { q: 'Look! The man (smoke) ___ there.', answer: 'is smoking', hint: 'Động từ "smoke" tận cùng là 1 chữ "e" → bỏ "e" thêm "-ing".', explain: 'is smoking (Nhìn kìa! Người đàn ông đang hút thuốc ở kia.)' },
+          { q: 'She (write) ___ to her parents now.', answer: 'is writing', hint: 'Dấu hiệu "now". "write" bỏ "e" rồi thêm "-ing".', explain: 'is writing (Cô ấy đang viết thư cho bố mẹ.)' },
+          { q: 'Please be quiet! You always (make) ___ so much noise so I can\'t concentrate.', answer: 'are always making', hint: 'Cách dùng phàn nàn, khó chịu với trạng từ "always" → are + always + V-ing.', explain: 'are always making (Lúc nào cậu cũng làm ồn khiến tôi không tập trung được.)' },
+          { q: 'Tony (not have) ___ a bath at the moment.', answer: 'is not having', hint: 'Câu phủ định hiện tại tiếp diễn với "Tony". Bỏ "e" ở "have" → having.', explain: 'is not having (hoặc isn\'t having).' },
+          { q: 'Listen! He (read) ___ a story by Shakespeare.', answer: 'is reading', hint: 'Dấu hiệu "Listen!" đầu câu.', explain: 'is reading (Nghe này! Anh ấy đang đọc truyện của Shakespeare.)' },
+        ],
+      },
+
+      // -------------------- 3. PRESENT PERFECT --------------------
+      {
+        id: 'present-perfect',
+        group: 'Hiện tại',
+        groupColor: 'mint',
+        icon: '✅',
+        title: 'III. Thì hiện tại hoàn thành',
+        subtitle: 'The Present Perfect Tense',
+        isRevision: false,
+        theory: {
+          usages: [
+            { icon: '➡️', title: 'Xảy ra trong quá khứ, kéo dài tới hiện tại và có thể tiếp diễn tương lai', en: 'I have learned English for 10 years.', vi: 'Tôi đã học tiếng Anh được 10 năm.' },
+            { icon: '❓', title: 'Xảy ra trong quá khứ nhưng không rõ thời gian', en: 'Someone has stolen my car.', vi: 'Có ai đó đã lấy trộm ô tô của tôi.' },
+            { icon: '🔁', title: 'Lặp đi lặp lại nhiều lần trong quá khứ', en: 'She has seen this film several times.', vi: 'Cô ấy đã xem bộ phim này vài lần rồi.' },
+            { icon: '👀', title: 'Xảy ra trong quá khứ nhưng để lại dấu hiệu/hậu quả ở hiện tại', en: 'The children are dirty. Where have they been?', vi: 'Bọn trẻ rất bẩn. Chúng đã ở đâu thế?' },
+            { icon: '🌟', title: 'Diễn tả kinh nghiệm, trải nghiệm', en: 'This is the first time I have ever eaten that kind of food.', vi: 'Đây là lần đầu tiên tôi ăn loại thức ăn đó.' },
+          ],
+          formulas: [
+            { type: '➕ Khẳng định', formula: 'S + have/has + V(p2)' },
+            { type: '➖ Phủ định', formula: 'S + have/has + not + V(p2)' },
+            { type: '❓ Nghi vấn', formula: 'Have/Has + S + V(p2)?' },
+          ],
+          notes: [
+            'V(p2) là động từ cột 3 (bất quy tắc) hoặc thêm -ed (có quy tắc).',
+            '"just, already, ever, never" đứng sau have/has và trước V(p2).',
+            '"yet" dùng trong câu phủ định và câu hỏi, thường đứng cuối câu.',
+          ],
+          signals: ['just (vừa mới)', 'already (rồi)', 'ever (đã từng)', 'never (chưa từng)', 'recently / lately / so far (gần đây)', 'before (trước đây)', 'yet (chưa)', 'for + khoảng thời gian', 'since + mốc thời gian', 'until now / up to now / up to the present'],
+        },
+        recall: {
+          easy: [
+            { text: 'Công thức khẳng định: S + ___ + V(p2)', blanks: [{ answer: 'have/has', icon: '➕', tip: 'Trợ động từ đặc trưng của thì hoàn thành' }] },
+            { text: 'Đi với mốc/điểm thời gian ("từ khi") ta dùng ___', blanks: [{ answer: 'since', icon: '📍', tip: 'Ví dụ: since 1992, since June' }] },
+            { text: 'Đi với quãng thời gian ("trong khoảng") ta dùng ___', blanks: [{ answer: 'for', icon: '⏳', tip: 'Ví dụ: for a year, for 5 years' }] },
+          ],
+          medium: [
+            { text: 'Ba cụm từ có nghĩa "cho đến bây giờ": ___', blanks: [{ answer: 'until now, up to now, up to the present', icon: '⏰', tip: 'Dấu hiệu cuối câu rất hay gặp' }] },
+            { text: 'Vị trí của "just, already, ever, never": đứng sau ___', blanks: [{ answer: 'have/has, trước Vp2', icon: '📍', tip: 'Nằm giữa trợ động từ và động từ chính' }] },
+          ],
+          hard: [
+            { text: 'Dùng để diễn tả hành động xảy ra trong quá khứ nhưng ___ ở hiện tại.', blanks: [{ answer: 'để lại dấu hiệu hoặc hậu quả', icon: '👀', tip: 'Ví dụ: Bọn trẻ rất bẩn' }] },
+            { text: 'Công thức câu nghi vấn hiện tại hoàn thành: ___', blanks: [{ answer: 'Have/Has + S + V(p2)?', icon: '❓', tip: 'Đảo Have/Has lên đầu câu' }] },
+          ],
+        },
+        exercises: [
+          { q: 'Tom (see) ___ this film before.', answer: 'has seen', hint: 'Dấu hiệu "before" cuối câu → Hiện tại hoàn thành. "Tom" số ít → has + V3(see).', explain: 'has seen (Tom đã xem bộ phim này trước đây.)' },
+          { q: 'I already (finish) ___ my exercise.', answer: 'have already finished', hint: 'Dấu hiệu "already" đứng giữa "have" và "finished".', explain: 'have already finished (Tôi đã làm xong bài tập rồi.)' },
+          { q: 'My father (just wash) ___ his car.', answer: 'has just washed', hint: '"My father" (số ít) + "just" đứng sau has.', explain: 'has just washed (Bố tôi vừa mới rửa xe.)' },
+          { q: 'Mary (never, be) ___ to Hanoi.', answer: 'has never been', hint: 'Kinh nghiệm/trải nghiệm với "never". Cột 3 của "be" là "been".', explain: 'has never been (Mary chưa bao giờ đến Hà Nội.)' },
+          { q: 'We (know) ___ each other for 5 years.', answer: 'have known', hint: 'Dấu hiệu "for 5 years". Cột 3 của "know" là "known".', explain: 'have known (Chúng tôi đã quen nhau được 5 năm.)' },
+          { q: 'So far we (learn) ___ five lessons.', answer: 'have learnt', hint: 'Dấu hiệu "So far". Nhận cả "have learnt" hoặc "have learned".', explain: 'have learnt / have learned (Cho đến nay chúng tôi đã học được 5 bài.)' },
+          { q: 'They (not stay) ___ here since last week.', answer: "haven't stayed", hint: 'Dấu hiệu "since last week", câu phủ định với "They".', explain: "haven't stayed (hoặc have not stayed)." },
+          { q: 'Sandra (lend) ___ her brother $200 so far.', answer: 'has lent', hint: 'Cột 3 của "lend" là "lent".', explain: 'has lent (Cho đến nay Sandra đã cho anh trai vay 200 đô.)' },
+        ],
+      },
+
+      // -------------------- 4. PRESENT PERFECT CONTINUOUS --------------------
+      {
+        id: 'present-perfect-continuous',
+        group: 'Hiện tại',
+        groupColor: 'mint',
+        icon: '🏃',
+        title: 'IV. Thì hiện tại hoàn thành tiếp diễn',
+        subtitle: 'The Present Perfect Continuous Tense',
+        isRevision: false,
+        theory: {
+          usages: [
+            { icon: '🔄', title: 'Bắt đầu ở quá khứ, còn tiếp tục ở hiện tại (nhấn mạnh tính liên tục)', en: 'My sister has been working here since 2010.', vi: 'Chị gái tôi đã làm việc ở đây từ năm 2010.' },
+            { icon: '😓', title: 'Đã kết thúc trong quá khứ nhưng quan tâm tới kết quả ở hiện tại', en: 'I am very tired now because I have been working hard for 12 hours.', vi: 'Bây giờ tôi rất mệt vì tôi đã làm việc vất vả trong 12 tiếng đồng hồ.' },
+          ],
+          formulas: [
+            { type: '➕ Khẳng định', formula: 'S + have/has + been + V-ing' },
+            { type: '➖ Phủ định', formula: 'S + have/has + not + been + V-ing' },
+            { type: '❓ Nghi vấn', formula: 'Have/Has + S + been + V-ing?' },
+          ],
+          notes: [
+            'Nhấn mạnh quá trình/tính liên tục của hành động (khác với Hiện tại hoàn thành nhấn mạnh kết quả).',
+          ],
+          signals: ['since + mốc thời gian', 'for + khoảng thời gian', 'all + thời gian (all the morning, all the afternoon, all day...)'],
+        },
+        recall: {
+          easy: [
+            { text: 'Công thức khẳng định: S + have/has + ___ + V-ing', blanks: [{ answer: 'been', icon: '🔗', tip: 'Từ nối bắt buộc của thì hoàn thành tiếp diễn' }] },
+            { text: 'Dấu hiệu nhấn mạnh cả buổi/cả ngày: ___ + thời gian', blanks: [{ answer: 'all', icon: '☀️', tip: 'Ví dụ: all day, all the morning' }] },
+          ],
+          medium: [
+            { text: 'Công thức đầy đủ câu khẳng định: ___', blanks: [{ answer: 'S + have/has + been + V-ing', icon: '➕', tip: 'Kết hợp giữa hoàn thành và tiếp diễn' }] },
+            { text: 'Khác với HTHT, thì này nhấn mạnh ___', blanks: [{ answer: 'tính liên tục', icon: '🔄', tip: 'Hành động kéo dài không gián đoạn' }] },
+          ],
+          hard: [
+            { text: 'Công thức câu phủ định hoàn chỉnh: ___', blanks: [{ answer: 'S + have/has + not + been + V-ing', icon: '➖', tip: 'Thêm not sau have/has' }] },
+          ],
+        },
+        exercises: [
+          { q: 'Mary is ill because she (work) ___ in the garden all day.', answer: 'has been working', hint: 'Dấu hiệu "all day" + kết quả ở hiện tại (Mary is ill) → Hiện tại hoàn thành tiếp diễn.', explain: 'has been working (Mary bị ốm vì cô ấy đã làm việc ngoài vườn cả ngày.)' },
+          { q: 'She (sleep) ___ for 10 hours! You must wake her up.', answer: 'has been sleeping', hint: 'Dấu hiệu "for 10 hours" nhấn mạnh sự liên tục đang diễn ra.', explain: 'has been sleeping (Cô ấy đã ngủ suốt 10 tiếng rồi! Bạn phải đánh thức cô ấy dậy.)' },
+          { q: 'He (write) ___ a novel for two years, but he (not finish) ___ it yet.', answer: 'has been writing; has not finished', hint: 'Vế 1 nhấn mạnh quá trình viết (HTHT tiếp diễn); vế 2 có "yet" (HTHT). Ngăn cách bằng "; ".', explain: 'has been writing; has not finished.' },
+          { q: 'Mary (lose) ___ her hat and she (look) ___ for it until now.', answer: 'has lost; has been looking', hint: 'Vế 1 kết quả đã mất (HTHT); vế 2 đang tìm liên tục đến nay (HTHTTD).', explain: 'has lost; has been looking.' },
+        ],
+      },
+
+      // -------------------- 5. PAST SIMPLE --------------------
+      {
+        id: 'past-simple',
+        group: 'Quá khứ',
+        groupColor: 'sky',
+        icon: '⏪',
+        title: 'V. Thì quá khứ đơn',
+        subtitle: 'The Simple Past Tense',
+        isRevision: false,
+        theory: {
+          usages: [
+            { icon: '🏁', title: 'Hành động đã xảy ra và chấm dứt hoàn toàn trong quá khứ', en: 'We bought the house in 2000.', vi: 'Chúng tôi mua ngôi nhà đó năm 2000.' },
+            { icon: '➡️', title: 'Các hành động xảy ra liên tiếp trong quá khứ', en: 'She turned on her computer, read the message on Facebook and answered it.', vi: 'Cô ấy bật máy tính, đọc tin nhắn trên Facebook rồi trả lời nó.' },
+            { icon: '📖', title: 'Diễn tả hồi ức, kỉ niệm', en: 'When I was small, I used to go fishing in the afternoon.', vi: 'Hồi còn nhỏ, tôi thường đi câu cá vào buổi chiều.' },
+          ],
+          formulas: [
+            { type: '➕ Khẳng định (Động từ thường)', formula: 'S + V-ed / V(cột 2)' },
+            { type: '➕ Khẳng định (To be)', formula: 'S + was (số ít) / were (số nhiều)' },
+            { type: '➖ Phủ định', formula: 'S + did + not + V(nguyên dạng) | S + was/were + not' },
+            { type: '❓ Nghi vấn', formula: 'Did + S + V(nguyên dạng)? | Was/Were + S + ...?' },
+          ],
+          notes: [
+            'Tận cùng là -e: chỉ thêm -d (love → loved, like → liked).',
+            '1 âm tiết, 1 phụ âm trước 1 nguyên âm: gấp đôi phụ âm cuối rồi thêm -ed (stop → stopped, shop → shopped).',
+            '2 âm tiết: trọng âm 1 chỉ thêm -ed (listen → listened); trọng âm 2 gấp đôi phụ âm cuối (prefer → preferred).',
+            'Tận cùng là -y: trước y là nguyên âm thêm -ed (play → played); trước y là phụ âm đổi y → ied (study → studied).',
+          ],
+          signals: ['yesterday (hôm qua)', 'last night/week/month/year', 'ago (cách đây...)', 'in + mốc thời gian quá khứ (in 1998, in 2000)', 'when (khi kể chuyện)'],
+        },
+        recall: {
+          easy: [
+            { text: 'Với động từ thường ở quá khứ đơn, câu phủ định và nghi vấn mượn trợ động từ ___', blanks: [{ answer: 'did', icon: '🔑', tip: 'Trợ động từ duy nhất cho mọi chủ ngữ' }] },
+            { text: 'To be quá khứ cho chủ ngữ số nhiều là ___', blanks: [{ answer: 'were', icon: '👥', tip: 'Khác với was (số ít)' }] },
+            { text: 'Từ chỉ "cách đây" trong quá khứ: ___', blanks: [{ answer: 'ago', icon: '🕰️', tip: 'Ví dụ: two hours ago' }] },
+          ],
+          medium: [
+            { text: 'Câu phủ định quá khứ đơn với động từ thường: ___', blanks: [{ answer: 'S + did + not + V', icon: '➖', tip: 'Sau didn\'t động từ quay về nguyên dạng' }] },
+            { text: 'Động từ tận cùng là -y, trước -y là phụ âm ta đổi thành ___', blanks: [{ answer: 'i rồi thêm -ed', icon: '✍️', tip: 'Ví dụ: cry -> cried' }] },
+          ],
+          hard: [
+            { text: 'Thì quá khứ đơn diễn tả hành động ___ không còn liên quan tới hiện tại.', blanks: [{ answer: 'đã xảy ra và đã chấm dứt trong quá khứ', icon: '🏁', tip: 'Có mốc thời gian rõ ràng' }] },
+          ],
+        },
+        exercises: [
+          { q: 'Mary (go) ___ shopping with me yesterday.', answer: 'went', hint: 'Dấu hiệu "yesterday". Cột 2 của "go" là "went".', explain: 'went (Hôm qua Mary đi mua sắm với tôi.)' },
+          { q: 'The policeman (drive) ___ away ten minutes ago.', answer: 'drove', hint: 'Dấu hiệu "ten minutes ago". Cột 2 của "drive" là "drove".', explain: 'drove (Cảnh sát đã lái xe đi cách đây 10 phút.)' },
+          { q: 'The biscuit factory (close) ___ last year.', answer: 'closed', hint: 'Dấu hiệu "last year". "close" tận cùng là -e nên chỉ thêm -d.', explain: 'closed (Nhà máy bánh quy đã đóng cửa năm ngoái.)' },
+          { q: 'I (not have) ___ any trouble with my car last week.', answer: "didn't have", hint: 'Câu phủ định quá khứ đơn với "last week" → didn\'t + V nguyên dạng.', explain: "didn't have (hoặc did not have)." },
+          { q: 'When she was young, she (be) ___ beautiful and attractive.', answer: 'was', hint: 'Chủ ngữ "she" số ít ở quá khứ → was.', explain: 'was (Khi cô ấy còn trẻ, cô ấy rất xinh đẹp.)' },
+          { q: 'Where ___ you (be) last night?', answer: 'were you', hint: 'Câu hỏi với to be, chủ ngữ "you" ở quá khứ.', explain: 'were you (Tối qua bạn ở đâu?)' },
+          { q: 'The man (get) ___ out of the car, (lock) ___ it and (come) ___ into the building.', answer: 'got; locked; came', hint: 'Chuỗi hành động xảy ra liên tiếp trong quá khứ → chia quá khứ đơn hết. Ngăn cách bằng "; ".', explain: 'got; locked; came.' },
+        ],
+      },
+
+      // -------------------- 6. PAST CONTINUOUS --------------------
+      {
+        id: 'past-continuous',
+        group: 'Quá khứ',
+        groupColor: 'sky',
+        icon: '⚡',
+        title: 'VI. Thì quá khứ tiếp diễn',
+        subtitle: 'The Past Continuous Tense',
+        isRevision: false,
+        theory: {
+          usages: [
+            { icon: '🕒', title: 'Đang xảy ra tại một thời điểm xác định trong quá khứ', en: 'We were having dinner at 7 p.m yesterday.', vi: 'Vào lúc 7 giờ tối qua, chúng tôi đang ăn tối.' },
+            { icon: '🔀', title: 'Hai hành động xảy ra đồng thời trong quá khứ (while)', en: 'While I was doing my homework, my sister was listening to music.', vi: 'Trong khi tôi đang làm bài tập thì chị gái tôi nghe nhạc.' },
+            { icon: '⚡', title: 'Một hành động đang xảy ra thì hành động khác xen vào (when)', en: 'When she was having a bath, the telephone rang.', vi: 'Trong khi cô ấy đang tắm thì chuông điện thoại kêu.' },
+          ],
+          formulas: [
+            { type: '➕ Khẳng định', formula: 'S + was/were + V-ing' },
+            { type: '➖ Phủ định', formula: 'S + was/were + not + V-ing' },
+            { type: '❓ Nghi vấn', formula: 'Was/Were + S + V-ing?' },
+          ],
+          notes: [
+            'Hành động xảy ra trước (kéo dài hơn) chia quá khứ tiếp diễn; hành động xen vào (ngắn hơn) chia quá khứ đơn.',
+          ],
+          signals: ['at + giờ + thời gian quá khứ (at 7 p.m yesterday)', 'at this time + thời gian quá khứ (at this time two weeks ago)', 'when / while (khi / trong khi)'],
+        },
+        recall: {
+          easy: [
+            { text: 'Công thức khẳng định quá khứ tiếp diễn: S + ___ + V-ing', blanks: [{ answer: 'was/were', icon: '➕', tip: 'To be ở dạng quá khứ' }] },
+            { text: 'Hành động xen vào hành động đang diễn ra trong quá khứ chia thì ___', blanks: [{ answer: 'quá khứ đơn', icon: '⚡', tip: 'Hành động ngắn, cắt ngang' }] },
+          ],
+          medium: [
+            { text: 'Dấu hiệu giờ cụ thể trong quá khứ: ___', blanks: [{ answer: 'at + giờ + thời gian trong quá khứ', icon: '🕒', tip: 'Ví dụ: at 12 o\'clock last night' }] },
+            { text: 'Câu nghi vấn quá khứ tiếp diễn: ___', blanks: [{ answer: 'Was/Were + S + V-ing?', icon: '❓', tip: 'Đảo was/were lên đầu câu' }] },
+          ],
+          hard: [
+            { text: 'Thì quá khứ tiếp diễn dùng để diễn đạt ___ trong quá khứ (thường nối bằng while).', blanks: [{ answer: 'hai hành động xảy ra đồng thời', icon: '🔀', tip: 'Cả 2 đều đang diễn ra song song' }] },
+          ],
+        },
+        exercises: [
+          { q: 'At this time yesterday we (play) ___ tennis in the schoolyard.', answer: 'were playing', hint: 'Dấu hiệu "At this time yesterday" → Quá khứ tiếp diễn. "we" đi với "were".', explain: 'were playing.' },
+          { q: 'At 7 p.m yesterday he (watch) ___ TV.', answer: 'was watching', hint: 'Giờ cụ thể trong quá khứ "At 7 p.m yesterday".', explain: 'was watching.' },
+          { q: 'When I (arrive) ___ at his house, he still (sleep) ___ .', answer: 'arrived; was still sleeping', hint: '"Đến" là hành động xen vào (QKĐ), "đang ngủ" là hành động đang diễn ra (QKTD).', explain: 'arrived; was still sleeping.' },
+          { q: 'The light (go) ___ out while we (have) ___ dinner.', answer: 'went; were having', hint: '"Mất điện" xen vào lúc "đang ăn tối".', explain: 'went; were having (Điện mất trong khi chúng tôi đang ăn tối.)' },
+          { q: 'As we (cross) ___ the street, we (see) ___ an accident.', answer: 'were crossing; saw', hint: 'Đang băng qua đường (QKTD) thì thấy tai nạn (QKĐ).', explain: 'were crossing; saw.' },
+        ],
+      },
+
+      // -------------------- 7. PAST PERFECT --------------------
+      {
+        id: 'past-perfect',
+        group: 'Quá khứ',
+        groupColor: 'sky',
+        icon: '🏁',
+        title: 'VII. Thì quá khứ hoàn thành',
+        subtitle: 'The Past Perfect Tense',
+        isRevision: false,
+        theory: {
+          usages: [
+            { icon: '🏁', title: 'Xảy ra và hoàn thành trước một hành động khác trong quá khứ', en: 'When my grandfather retired last year, he had worked for that company for more than 40 years.', vi: 'Khi ông tôi nghỉ hưu năm ngoái, ông đã làm việc cho công ty đó được hơn 40 năm.' },
+          ],
+          formulas: [
+            { type: '➕ Khẳng định', formula: 'S + had + V(p2)' },
+            { type: '➖ Phủ định', formula: 'S + had + not + V(p2) (hadn\'t)' },
+            { type: '❓ Nghi vấn', formula: 'Had + S + V(p2)?' },
+          ],
+          notes: [
+            'Mệnh đề có "before / by the time" chia quá khứ đơn; mệnh đề còn lại chia quá khứ hoàn thành.',
+            'Mệnh đề có "after" chia quá khứ hoàn thành; mệnh đề còn lại chia quá khứ đơn.',
+          ],
+          signals: ['before (trước khi)', 'after (sau khi)', 'by the time (vào lúc)', 'by + trạng từ quá khứ (by the end of last month...)'],
+        },
+        recall: {
+          easy: [
+            { text: 'Công thức khẳng định quá khứ hoàn thành: S + ___ + V(p2)', blanks: [{ answer: 'had', icon: '🏁', tip: 'Trợ động từ cho mọi chủ ngữ' }] },
+            { text: 'Mệnh đề đi ngay sau ___ chia quá khứ hoàn thành.', blanks: [{ answer: 'after', icon: '⏭️', tip: 'Ngược lại với before' }] },
+          ],
+          medium: [
+            { text: 'Mệnh đề có "before" chia ___', blanks: [{ answer: 'quá khứ đơn', icon: '⏮️', tip: 'Mệnh đề còn lại chia quá khứ hoàn thành' }] },
+            { text: 'Câu phủ định quá khứ hoàn thành: ___', blanks: [{ answer: 'S + had + not + V(p2)', icon: '➖', tip: 'Viết tắt là hadn\'t' }] },
+          ],
+          hard: [
+            { text: 'Dấu hiệu "by the time": mệnh đề có by the time chia ___, mệnh đề còn lại chia ___.', blanks: [{ answer: 'quá khứ đơn; quá khứ hoàn thành', icon: '⏰', tip: 'Ghi cách nhau bằng dấu "; "' }] },
+          ],
+        },
+        exercises: [
+          { q: 'Yesterday they went home after they (finish) ___ their work.', answer: 'had finished', hint: 'Sau "after" chia quá khứ hoàn thành: had + V(p2).', explain: 'had finished.' },
+          { q: 'When we came to the stadium, the match (already start) ___ .', answer: 'had already started', hint: 'Trận đấu bắt đầu trước khi chúng tôi đến → had already started.', explain: 'had already started.' },
+          { q: 'By the time the police arrived, the house (be) ___ burned down.', answer: 'had been', hint: 'Mệnh đề có "By the time" chia QKĐ → mệnh đề còn lại chia QKHT.', explain: 'had been.' },
+          { q: 'They (go) ___ home after they (finish) ___ their study.', answer: 'went; had finished', hint: 'Trước "after" là QKĐ, sau "after" là QKHT.', explain: 'went; had finished.' },
+          { q: 'Before he (go) ___ to bed, he (do) ___ his homework.', answer: 'went; had done', hint: 'Sau "before" là QKĐ, mệnh đề còn lại là QKHT.', explain: 'went; had done.' },
+        ],
+      },
+
+      // -------------------- 8. PAST PERFECT CONTINUOUS --------------------
+      {
+        id: 'past-perfect-continuous',
+        group: 'Quá khứ',
+        groupColor: 'sky',
+        icon: '🕰️',
+        title: 'VIII. Thì quá khứ hoàn thành tiếp diễn',
+        subtitle: 'The Past Perfect Continuous Tense',
+        isRevision: false,
+        theory: {
+          usages: [
+            { icon: '🔄', title: 'Đang xảy ra trước một hành động trong quá khứ (nhấn mạnh tính tiếp diễn)', en: 'I had been thinking about that before you mentioned it.', vi: 'Tôi vẫn đang nghĩ về điều đó trước khi cậu đề cập tới.' },
+            { icon: '🎯', title: 'Là nguyên nhân của một điều gì đó trong quá khứ', en: 'She didn\'t pass the final test because she hadn\'t been attending class.', vi: 'Cô ấy trượt bài kiểm tra cuối kì vì cô ấy đã không tham gia lớp học.' },
+          ],
+          formulas: [
+            { type: '➕ Khẳng định', formula: 'S + had + been + V-ing' },
+            { type: '➖ Phủ định', formula: 'S + had + not + been + V-ing' },
+            { type: '❓ Nghi vấn', formula: 'Had + S + been + V-ing?' },
+          ],
+          notes: [
+            'Không có dấu hiệu nhận biết cố định, chủ yếu căn cứ vào cách dùng và dịch nghĩa câu.',
+          ],
+          signals: ['Căn cứ ngữ cảnh câu (thường đi với for, before, when trong quá khứ)'],
+        },
+        recall: {
+          easy: [
+            { text: 'Công thức khẳng định: S + had + ___ + V-ing', blanks: [{ answer: 'been', icon: '🔗', tip: 'Luôn có been đứng trước V-ing' }] },
+          ],
+          medium: [
+            { text: 'Công thức phủ định đầy đủ: ___', blanks: [{ answer: 'S + had + not + been + V-ing', icon: '➖', tip: 'Thêm not ngay sau had' }] },
+          ],
+          hard: [
+            { text: 'Ngoài nhấn mạnh tính tiếp diễn, thì này còn diễn đạt ___ trong quá khứ.', blanks: [{ answer: 'nguyên nhân của một điều gì đó', icon: '🎯', tip: 'Ví dụ: trượt bài thi vì trước đó không đi học' }] },
+          ],
+        },
+        exercises: [
+          { q: 'We played tennis yesterday. Half an hour after we began playing, it started to rain. => We (play) ___ for half an hour when it (start) ___ to rain.', answer: 'had been playing; started', hint: 'Chơi liên tục trước khi trời bắt đầu mưa (QKHTTD) và trời mưa xen vào (QKĐ).', explain: 'had been playing; started.' },
+          { q: 'I waited for Tom. After 20 minutes I realized I was in the wrong restaurant. => I (wait) ___ for 20 minutes when I (realise) ___ the wrong restaurant.', answer: 'had been waiting; realised', hint: 'Đợi liên tục 20 phút (QKHTTD) trước khi nhận ra (QKĐ).', explain: 'had been waiting; realised (hoặc realized).' },
+          { q: 'Sarah got a job. Five years later, the factory closed down. => At the time the factory (close) ___ down, Sarah (work) ___ there for five years.', answer: 'closed; had been working', hint: 'Nhà máy đóng cửa (QKĐ); làm việc liên tục 5 năm trước đó (QKHTTD).', explain: 'closed; had been working.' },
+        ],
+      },
+
+      // -------------------- 9. FUTURE SIMPLE --------------------
+      {
+        id: 'future-simple',
+        group: 'Tương lai',
+        groupColor: 'lavender',
+        icon: '🔮',
+        title: 'IX. Thì tương lai đơn',
+        subtitle: 'The Simple Future Tense',
+        isRevision: false,
+        theory: {
+          usages: [
+            { icon: '💡', title: 'Quyết định ngay tại thời điểm nói', en: 'We will see what we can do to help you.', vi: 'Chúng tôi sẽ xem để có thể giúp gì cho anh.' },
+            { icon: '🔮', title: 'Dự đoán không có căn cứ', en: 'I think she will come to the meeting on time.', vi: 'Tôi nghĩ là cô ấy sẽ đến cuộc họp đúng giờ.' },
+          ],
+          formulas: [
+            { type: '➕ Khẳng định', formula: 'S + will + V(nguyên dạng)' },
+            { type: '➖ Phủ định', formula: 'S + will + not + V(nguyên dạng) (won\'t)' },
+            { type: '❓ Nghi vấn', formula: 'Will + S + V(nguyên dạng)?' },
+          ],
+          notes: [
+            'Lưu ý viết tắt: will not = won\'t.',
+          ],
+          signals: ['in + thời gian (in 2 minutes)', 'tomorrow (ngày mai)', 'next day/week/month/year', 'think / believe / suppose (nghĩ/tin/cho là)', 'perhaps / probably (có lẽ)'],
+        },
+        recall: {
+          easy: [
+            { text: 'Viết tắt của "will not" là ___', blanks: [{ answer: "won't", icon: '➖', tip: 'Dạng phủ định rút gọn' }] },
+            { text: 'Trạng từ chỉ "ngày mai": ___', blanks: [{ answer: 'tomorrow', icon: '📅', tip: 'Dấu hiệu tương lai cơ bản nhất' }] },
+          ],
+          medium: [
+            { text: 'Công thức câu khẳng định: ___', blanks: [{ answer: 'S + will + V', icon: '➕', tip: 'V giữ nguyên dạng' }] },
+            { text: 'Ba động từ chỉ quan điểm hay đi kèm: ___', blanks: [{ answer: 'think, believe, suppose', icon: '💭', tip: 'Nghĩ, tin, cho là' }] },
+          ],
+          hard: [
+            { text: 'Hai cách dùng chính của tương lai đơn: ___ và ___.', blanks: [{ answer: 'quyết định tại thời điểm nói; dự đoán không có căn cứ', icon: '🔮', tip: 'Ngăn cách bằng dấu "; "' }] },
+          ],
+        },
+        exercises: [
+          { q: '___ you (take) ___ a trip to London next week?', answer: 'will; take', hint: 'Câu hỏi với "next week" → Will + S + V(nguyên dạng).', explain: 'Will; take.' },
+          { q: 'She (water) ___ the flowers next month.', answer: 'will water', hint: 'Dấu hiệu "next month" → Tương lai đơn.', explain: 'will water.' },
+          { q: 'I think it (be) ___ sunny tomorrow.', answer: 'will be', hint: 'Có "I think" (dự đoán) + "tomorrow".', explain: 'will be.' },
+          { q: 'I am sure he (pass) ___ the exam.', answer: 'will pass', hint: '"I am sure" (dự đoán tương lai) → will pass.', explain: 'will pass.' },
+        ],
+      },
+
+      // -------------------- 10. FUTURE CONTINUOUS --------------------
+      {
+        id: 'future-continuous',
+        group: 'Tương lai',
+        groupColor: 'lavender',
+        icon: '🚀',
+        title: 'X. Thì tương lai tiếp diễn',
+        subtitle: 'The Future Continuous Tense',
+        isRevision: false,
+        theory: {
+          usages: [
+            { icon: '🕒', title: 'Đang xảy ra tại một thời điểm xác định trong tương lai', en: 'At 8:00 tomorrow, he will be working in his office.', vi: 'Vào lúc 8 giờ sáng mai, anh ấy sẽ đang làm việc ở văn phòng.' },
+            { icon: '⚡', title: 'Đang xảy ra trong tương lai thì có hành động khác xen vào', en: 'When we come to see our uncle next Sunday, he will be working in the garden.', vi: 'Khi chúng tôi tới thăm bác vào chủ nhật tới, bác ấy sẽ đang làm vườn.' },
+          ],
+          formulas: [
+            { type: '➕ Khẳng định', formula: 'S + will + be + V-ing' },
+            { type: '➖ Phủ định', formula: 'S + will + not + be + V-ing' },
+            { type: '❓ Nghi vấn', formula: 'Will + S + be + V-ing?' },
+          ],
+          notes: [
+            'Hành động xảy ra trước chia tương lai tiếp diễn; hành động xen vào (sau when) chia hiện tại đơn.',
+          ],
+          signals: ['giờ + trạng từ tương lai (at 3 pm tomorrow)', 'at this/that time + trạng từ tương lai (at this time next week)'],
+        },
+        recall: {
+          easy: [
+            { text: 'Công thức khẳng định: S + will + ___ + V-ing', blanks: [{ answer: 'be', icon: '➕', tip: 'Động từ to be nguyên dạng sau will' }] },
+          ],
+          medium: [
+            { text: 'Khi hành động khác xen vào ở tương lai, hành động xảy ra sau chia thì ___', blanks: [{ answer: 'hiện tại đơn', icon: '⚡', tip: 'Không dùng will trong mệnh đề when' }] },
+          ],
+          hard: [
+            { text: 'Công thức câu phủ định tương lai tiếp diễn: ___', blanks: [{ answer: 'S + will + not + be + V-ing', icon: '➖', tip: 'Thêm not sau will' }] },
+          ],
+        },
+        exercises: [
+          { q: 'When you (go) ___ into the office, Mr John (sit) ___ at the front desk.', answer: 'go; will be sitting', hint: 'Hành động vào văn phòng sau (HTĐ), ông John đang ngồi trước (TLTD).', explain: 'go; will be sitting.' },
+          { q: 'He (work) ___ on the report at this time tomorrow.', answer: 'will be working', hint: 'Dấu hiệu "at this time tomorrow".', explain: 'will be working.' },
+          { q: 'Please wait here until you (see) ___ her.', answer: 'see', hint: 'Quy tắc: sau "until" chia hiện tại đơn / hiện tại hoàn thành.', explain: 'see.' },
+        ],
+      },
+
+      // -------------------- 11. FUTURE PERFECT --------------------
+      {
+        id: 'future-perfect',
+        group: 'Tương lai',
+        groupColor: 'lavender',
+        icon: '🎯',
+        title: 'XI. Thì tương lai hoàn thành',
+        subtitle: 'The Future Perfect Tense',
+        isRevision: false,
+        theory: {
+          usages: [
+            { icon: '🏁', title: 'Hoàn thành trước một thời điểm trong tương lai', en: 'We will have paid the loan by August.', vi: 'Chúng ta sẽ trả xong nợ vào tháng 8.' },
+            { icon: '⏭️', title: 'Hoàn thành trước một hành động khác trong tương lai', en: 'They will have finished building a new bridge when we return next year.', vi: 'Năm tới khi chúng tôi quay lại, họ sẽ đã xây xong cây cầu mới.' },
+          ],
+          formulas: [
+            { type: '➕ Khẳng định', formula: 'S + will + have + V(p2)' },
+            { type: '➖ Phủ định', formula: 'S + will + not + have + V(p2)' },
+            { type: '❓ Nghi vấn', formula: 'Will + S + have + V(p2)?' },
+          ],
+          notes: [
+            'Mệnh đề "By the time + S + V(hiện tại đơn), S + V(tương lai hoàn thành)".',
+          ],
+          signals: ['by + trạng từ thời gian tương lai (by August, by next week, by the end of this month...)'],
+        },
+        recall: {
+          easy: [
+            { text: 'Dấu hiệu đặc trưng của tương lai hoàn thành: ___ + thời gian tương lai', blanks: [{ answer: 'by', icon: '🎯', tip: 'Nghĩa là "trước lúc / tính đến"' }] },
+          ],
+          medium: [
+            { text: 'Công thức khẳng định tương lai hoàn thành: ___', blanks: [{ answer: 'S + will + have + V(p2)', icon: '➕', tip: 'Kết hợp will và hoàn thành' }] },
+          ],
+          hard: [
+            { text: 'Quy tắc By the time ở tương lai: By the time + S + V(___), S + V(___)', blanks: [{ answer: 'hiện tại đơn; tương lai hoàn thành', icon: '⏭️', tip: 'Cách nhau bằng dấu "; "' }] },
+          ],
+        },
+        exercises: [
+          { q: 'I hope it (stop) ___ raining by 5 o\'clock this afternoon.', answer: 'will have stopped', hint: 'Dấu hiệu "by 5 o\'clock this afternoon" → Tương lai hoàn thành.', explain: 'will have stopped.' },
+          { q: 'By next month I (leave) ___ for India.', answer: 'will have left', hint: 'Dấu hiệu "By next month". Cột 3 của "leave" là "left".', explain: 'will have left.' },
+          { q: 'The film (end) ___ by the time we get there.', answer: 'will have ended', hint: 'By the time + HTĐ → mệnh đề còn lại chia TLHT.', explain: 'will have ended.' },
+          { q: 'They (build) ___ a house by June next year.', answer: 'will have built', hint: 'Cột 3 của "build" là "built".', explain: 'will have built.' },
+        ],
+      },
+
+      // -------------------- 12. FUTURE PERFECT CONTINUOUS --------------------
+      {
+        id: 'future-perfect-continuous',
+        group: 'Tương lai',
+        groupColor: 'lavender',
+        icon: '✨',
+        title: 'XII. Tương lai hoàn thành tiếp diễn',
+        subtitle: 'Future Perfect Continuous (Phân biệt với TLHT)',
+        isRevision: false,
+        theory: {
+          usages: [
+            { icon: '🔄', title: 'Cách dùng giống TLHT nhưng nhấn mạnh QUÁ TRÌNH liên tục của hành động', en: 'By the end of next year, we will have been learning English for 10 years.', vi: 'Tính tới cuối năm tới, chúng tôi sẽ đã đang học tiếng Anh được 10 năm (nhấn mạnh quá trình).' },
+            { icon: '🏆', title: 'So sánh với Tương lai hoàn thành (nhấn mạnh KẾT QUẢ)', en: 'By the end of next year, we will have learned English for 10 years.', vi: 'Tính tới cuối năm tới, chúng tôi sẽ học tiếng Anh được 10 năm (nhấn mạnh kết quả).' },
+          ],
+          formulas: [
+            { type: '➕ Tương lai hoàn thành tiếp diễn', formula: 'S + will + have + been + V-ing' },
+            { type: '⚖️ Tương lai hoàn thành', formula: 'S + will + have + V(p2)' },
+          ],
+          notes: [
+            'Mẹo nhớ nhanh từ tài liệu: TLHT → nhấn mạnh KẾT QUẢ. TLHT tiếp diễn → nhấn mạnh QUÁ TRÌNH.',
+          ],
+          signals: ['by + mốc thời gian tương lai + for + khoảng thời gian'],
+        },
+        recall: {
+          easy: [
+            { text: 'Tương lai hoàn thành tiếp diễn nhấn mạnh ___ của hành động.', blanks: [{ answer: 'quá trình', icon: '🔄', tip: 'Trái ngược với "kết quả" của TLHT' }] },
+          ],
+          medium: [
+            { text: 'Công thức khẳng định TLHT tiếp diễn: ___', blanks: [{ answer: 'S + will + have + been + V-ing', icon: '➕', tip: 'Đủ 4 thành phần: will, have, been, V-ing' }] },
+          ],
+          hard: [
+            { text: 'Trong câu "By the end of next year, we ___ English for 10 years" nhấn mạnh quá trình thì chia:', blanks: [{ answer: 'will have been learning', icon: '✨', tip: 'Dùng thì tương lai hoàn thành tiếp diễn' }] },
+          ],
+        },
+        exercises: [
+          { q: 'By the end of next year, we (learn) ___ English for 10 years (nhấn mạnh quá trình).', answer: 'will have been learning', hint: 'Nhấn mạnh quá trình → S + will + have + been + V-ing.', explain: 'will have been learning.' },
+          { q: 'By 2030, she (work) ___ at this company for 20 years (nhấn mạnh quá trình).', answer: 'will have been working', hint: 'Có "By 2030" + "for 20 years" và nhấn mạnh tính liên tục.', explain: 'will have been working.' },
+        ],
+      },
+
+      // -------------------- REVISION 1 --------------------
+      {
+        id: 'revision-1',
+        group: 'Ôn tập',
+        groupColor: 'blush',
+        icon: '📝',
+        title: 'Revision 1: Các thì hiện tại',
+        subtitle: 'Ôn tập tổng hợp nhóm thì hiện tại',
+        isRevision: true,
+        exercises: [
+          { q: 'My clothes are not in the room. They (just take) ___ them away.', answer: 'have just taken', hint: 'Dấu hiệu "just" → Hiện tại hoàn thành.', explain: 'have just taken.' },
+          { q: 'This is the most beautiful place I (ever visit) ___ .', answer: 'have ever visited', hint: 'Dấu hiệu "ever" → Hiện tại hoàn thành.', explain: 'have ever visited.' },
+          { q: 'We are very tired. We (walk) ___ for three hours.', answer: 'have been walking', hint: '"For" + nhấn mạnh hành động đi bộ kéo dài liên tục đến hiện tại.', explain: 'have been walking.' },
+          { q: 'Up to now, the teacher (give) ___ our class 5 tests.', answer: 'has given', hint: 'Dấu hiệu "Up to now" → Hiện tại hoàn thành.', explain: 'has given.' },
+          { q: 'Please be quiet! I (work) ___ .', answer: 'am working', hint: '"Be quiet!" → Hiện tại tiếp diễn.', explain: 'am working.' },
+          { q: 'Mary (come) ___ from London.', answer: 'comes', hint: 'Diễn tả nguồn gốc, xuất xứ → Hiện tại đơn.', explain: 'comes.' },
+          { q: 'Listen! The bird (sing) ___ .', answer: 'is singing', hint: '"Listen!" đứng đầu câu → Hiện tại tiếp diễn.', explain: 'is singing.' },
+          { q: 'You (receive) ___ any letters from your parents yet?', answer: 'Have you received', hint: 'Dấu hiệu "yet" trong câu hỏi → Hiện tại hoàn thành.', explain: 'Have you received.' },
+          { q: 'The earth (circle) ___ the sun once every 365 days.', answer: 'circles', hint: 'Sự thật hiển nhiên → Hiện tại đơn.', explain: 'circles.' },
+          { q: 'Look! That man (try) ___ to open the door of your car.', answer: 'is trying', hint: '"Look!" đầu câu → Hiện tại tiếp diễn.', explain: 'is trying.' },
+        ],
+      },
+
+      // -------------------- REVISION 2 (MCQ 30 CÂU) --------------------
+      {
+        id: 'revision-2',
+        group: 'Ôn tập',
+        groupColor: 'blush',
+        icon: '🎯',
+        title: 'Revision 2: Trắc nghiệm tổng hợp',
+        subtitle: 'Bài kiểm tra nhanh 15 câu tiêu biểu (có giải thích)',
+        isRevision: true,
+        isMCQ: true,
+        exercises: [
+          { q: 'John ___ tennis once or twice a week.', options: ['is playing usually', 'is usually playing', 'usually plays', 'plays usually'], answer: 'usually plays', hint: '"usually" và "once or twice a week" → Hiện tại đơn. Trạng từ tần suất đứng trước động từ thường.', explain: 'Đáp án C. John thường chơi tennis một hoặc hai lần một tuần.' },
+          { q: 'Tom ___ his hand when he was cooking dinner.', options: ['burnt', 'was burning', 'has burnt', 'had burnt'], answer: 'burnt', hint: 'Hành động nấu ăn đang diễn ra thì bị bỏng xen vào → chia Quá khứ đơn.', explain: 'Đáp án A. Tom bị bỏng tay trong khi đang nấu bữa tối.' },
+          { q: 'Everything is going well. We ___ any problems so far.', options: ["didn't have", "don't have", "haven't had", "hadn't had"], answer: "haven't had", hint: 'Dấu hiệu "so far" → Hiện tại hoàn thành.', explain: 'Đáp án C. Chúng tôi chưa gặp bất cứ vấn đề gì gần đây.' },
+          { q: 'Jane ___ just a few minutes ago.', options: ['left', 'has left', 'leaves', 'had left'], answer: 'left', hint: 'Dấu hiệu "ago" → Quá khứ đơn.', explain: 'Đáp án A. Jane đã đi cách đây vài phút trước.' },
+          { q: '___ Robert lately?', options: ['Did you see', 'Have you seen', 'Do you see', 'Are you seeing'], answer: 'Have you seen', hint: 'Dấu hiệu "lately" → Hiện tại hoàn thành.', explain: 'Đáp án B. Dạo gần đây bạn có thấy Robert không?' },
+          { q: "I'm busy at the moment. I ___ on the computer.", options: ['work', 'worked', 'am working', 'working'], answer: 'am working', hint: 'Dấu hiệu "at the moment" → Hiện tại tiếp diễn.', explain: 'Đáp án C. Hiện tại tôi đang bận làm việc trên máy tính.' },
+          { q: 'When I looked round the door, the baby ___ quietly.', options: ['is sleeping', 'slept', 'was sleeping', 'were sleeping'], answer: 'was sleeping', hint: 'Hành động em bé ngủ đang xảy ra trước khi tôi nhìn qua cửa.', explain: 'Đáp án C. Khi tôi nhìn qua cửa, em bé đang ngủ ngon.' },
+          { q: 'When I ___ this man, he was running away.', options: ['see', 'was seeing', 'saw', 'had seen'], answer: 'saw', hint: 'Hành động nhìn thấy là hành động xen vào → Quá khứ đơn.', explain: 'Đáp án C. Khi tôi nhìn thấy anh ta, anh ta đang bỏ chạy.' },
+          { q: 'After the race ___, the celebration began.', options: ['had been won', 'is won', 'will be won', 'has been won'], answer: 'had been won', hint: 'Sau "after" chia quá khứ hoàn thành (bị động).', explain: 'Đáp án A. Sau khi giành chiến thắng, buổi lễ ăn mừng bắt đầu.' },
+          { q: 'The earth ___ on the sun for its heat and light.', options: ['is depended', 'depends', 'is depending', 'has depended'], answer: 'depends', hint: 'Sự thật hiển nhiên → Hiện tại đơn.', explain: 'Đáp án B. Trái Đất phụ thuộc vào Mặt Trời.' },
+          { q: 'I was very tired because I ___ all the day.', options: ['have worked', 'have been working', 'had worked', 'had been working'], answer: 'had been working', hint: 'Nguyên nhân của việc bị mệt trong quá khứ → Quá khứ hoàn thành tiếp diễn.', explain: 'Đáp án D. Tôi rất mệt vì đã làm việc suốt cả ngày.' },
+          { q: 'Jane and I ___ school in 1987.', options: ['finish', 'have finished', 'finishes', 'finished'], answer: 'finished', hint: 'Dấu hiệu "in 1987" → Quá khứ đơn.', explain: 'Đáp án D. Jane và tôi tốt nghiệp năm 1987.' },
+          { q: 'Father ___ his pipe while mother ___ a magazine.', options: ['smoked; read', 'was smoking; was reading', 'had smoked; read', 'smoking; reading'], answer: 'was smoking; was reading', hint: 'Hai hành động diễn ra đồng thời trong quá khứ với "while".', explain: 'Đáp án B. Bố đang hút thuốc trong khi mẹ đang đọc tạp chí.' },
+          { q: 'When we came to the stadium, the match ___ .', options: ['already begins', 'had already begun', 'already began', 'have already begun'], answer: 'had already begun', hint: 'Trận đấu bắt đầu trước khi chúng tôi đến → Quá khứ hoàn thành.', explain: 'Đáp án B. Khi chúng tôi đến sân vận động, trận đấu đã bắt đầu.' },
+        ],
+      },
+
+      // -------------------- REVISION 3 --------------------
+      {
+        id: 'revision-3',
+        group: 'Ôn tập',
+        groupColor: 'blush',
+        icon: '🏆',
+        title: 'Revision 3: Tổng hợp tất cả các thì',
+        subtitle: 'Kết hợp Hiện tại - Quá khứ - Tương lai',
+        isRevision: true,
+        exercises: [
+          { q: 'I (not hear) ___ from him since he (disappear) ___ two years ago.', answer: "haven't heard; disappeared", hint: 'Kết hợp thì: Hiện tại hoàn thành + since + Quá khứ đơn.', explain: "haven't heard; disappeared." },
+          { q: 'By the time you finished cooking they (do) ___ their homework.', answer: 'had done', hint: 'By the time + QKĐ → mệnh đề còn lại chia Quá khứ hoàn thành.', explain: 'had done.' },
+          { q: 'This time yesterday they (sit) ___ in the train on their way to Paris.', answer: 'were sitting', hint: 'Dấu hiệu "This time yesterday" → Quá khứ tiếp diễn.', explain: 'were sitting.' },
+          { q: 'Tom (not come) ___ here tomorrow.', answer: 'will not come', hint: 'Dấu hiệu "tomorrow" → Tương lai đơn.', explain: 'will not come (hoặc won\'t come).' },
+          { q: 'Columbus (discover) ___ America more than 400 years ago.', answer: 'discovered', hint: 'Dấu hiệu "ago" → Quá khứ đơn.', explain: 'discovered.' },
+          { q: 'When the teacher came in, the pupils (play) ___ games.', answer: 'were playing', hint: 'Khi giáo viên bước vào (QKĐ), học sinh đang chơi (QKTD).', explain: 'were playing.' },
+          { q: 'The film (end) ___ by the time we (get) ___ there.', answer: 'had ended; got', hint: 'Kết hợp thì: Quá khứ hoàn thành + by the time + Quá khứ đơn.', explain: 'had ended; got.' },
+          { q: 'I (walk) ___ along the beach while my sister (swim) ___ .', answer: 'was walking; was swimming', hint: 'Hai hành động song song nối với "while" → cả hai chia QKTD.', explain: 'was walking; was swimming.' },
+        ],
+      },
+    ];
+
+    /* =====================================================================
+       STATE & LƯU TRỮ LOCALSTORAGE
+       ===================================================================== */
+    const STORAGE_KEY = 'chuyende3_12thi_progress_v1';
+    let state = {
+      currentTopicId: 'present-simple',
+      currentTab: 'theory', // 'theory' | 'recall' | 'exercise'
+      recallLevel: 'easy',  // 'easy' | 'medium' | 'hard'
+      completedTopics: [],
+      soundEnabled: true,
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && Array.isArray(saved.completedTopics)) {
+        state.completedTopics = saved.completedTopics;
+        if (typeof saved.soundEnabled === 'boolean') state.soundEnabled = saved.soundEnabled;
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          completedTopics: state.completedTopics,
+          soundEnabled: state.soundEnabled,
+        }));
+      } catch (e) {}
+    }
+
+    /* =====================================================================
+       HIỆU ỨNG ÂM THANH & PHÁO GIẤY
+       ===================================================================== */
+    function playChime(type = 'success') {
+      if (!state.soundEnabled || typeof Tone === 'undefined') return;
+      try {
+        Tone.start();
+        const synth = new Tone.Synth({
+          oscillator: { type: 'sine' },
+          envelope: { attack: 0.01, decay: 0.15, sustain: 0.1, release: 0.4 },
+        }).toDestination();
+        if (type === 'success') {
+          synth.triggerAttackRelease('C5', '8n');
+          setTimeout(() => synth.triggerAttackRelease('E5', '8n'), 90);
+        } else if (type === 'celebrate') {
+          ['C5', 'E5', 'G5', 'C6'].forEach((n, i) => {
+            setTimeout(() => synth.triggerAttackRelease(n, '8n'), i * 85);
+          });
+        } else if (type === 'wrong') {
+          synth.triggerAttackRelease('A3', '16n');
+        }
+      } catch (e) {}
+    }
+
+    function launchConfetti() {
+      if (typeof confetti !== 'undefined') {
+        confetti({
+          particleCount: 70,
+          spread: 65,
+          origin: { y: 0.7 },
+          colors: ['#A7E2CE', '#B3D9FF', '#D1C1F7', '#FFC2D1', '#FFD8A8'],
+        });
+      }
+    }
+
+    function showToast(msg, color = 'bg-gray-800') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = `${color} text-white text-sm font-bold px-4 py-2.5 rounded-2xl shadow-lg pointer-events-auto fade-in`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      saveState();
+      document.getElementById('sound-icon').textContent = state.soundEnabled ? '🔔' : '🔕';
+      showToast(state.soundEnabled ? 'Đã bật âm thanh' : 'Đã tắt âm thanh');
+    }
+
+    /* =====================================================================
+       RENDER SIDEBAR & NAVIGATION
+       ===================================================================== */
+    function renderSidebar() {
+      const nav = document.getElementById('topic-list');
+      const groups = ['Hiện tại', 'Quá khứ', 'Tương lai', 'Ôn tập'];
+      let html = '';
+
+      groups.forEach((grp) => {
+        const items = TOPICS.filter((t) => t.group === grp);
+        html += `<div class="pt-3 pb-1 px-2 text-[11px] font-bold uppercase tracking-wider text-gray-400">${grp}</div>`;
+        items.forEach((t) => {
+          const active = t.id === state.currentTopicId;
+          const done = state.completedTopics.includes(t.id);
+          html += `
+            <button onclick="selectTopic('${t.id}')"
+              class="w-full text-left px-3 py-2.5 rounded-2xl flex items-center gap-2.5 transition ${
+                active
+                  ? 'bg-gradient-to-r from-lavender-light to-sky-light text-lavender-dark font-bold shadow-xs border border-lavender/50'
+                  : 'hover:bg-cream text-gray-700 font-medium'
+              }">
+              <span class="text-lg shrink-0">${t.icon}</span>
+              <span class="text-xs sm:text-[13px] truncate flex-1">${t.title}</span>
+              ${done ? '<span class="w-5 h-5 rounded-full bg-mint-light text-mint-dark text-[11px] flex items-center justify-center font-bold shrink-0">✓</span>' : ''}
+            </button>
+          `;
+        });
+      });
+
+      nav.innerHTML = html;
+
+      // Cập nhật thanh tiến độ
+      const doneCount = state.completedTopics.length;
+      const total = TOPICS.length;
+      const pct = Math.round((doneCount / total) * 100);
+      document.getElementById('overall-progress-text').textContent = `${doneCount} / ${total}`;
+      document.getElementById('overall-progress-bar').style.width = `${pct}%`;
+      document.getElementById('mobile-progress-badge').textContent = `${doneCount}/${total}`;
+      document.getElementById('sound-icon').textContent = state.soundEnabled ? '🔔' : '🔕';
+    }
+
+    function toggleMobileSidebar(show) {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('sidebar-backdrop');
+      if (show) {
+        sb.classList.remove('-translate-x-full');
+        bd.classList.remove('hidden');
+      } else {
+        sb.classList.add('-translate-x-full');
+        bd.classList.add('hidden');
+      }
+    }
+
+    function selectTopic(id) {
+      state.currentTopicId = id;
+      const topic = TOPICS.find((t) => t.id === id);
+      // Nếu là Revision thì tự động mở tab Bài tập
+      if (topic.isRevision) {
+        state.currentTab = 'exercise';
+      } else if (state.currentTab === 'exercise' || !['theory', 'recall', 'exercise'].includes(state.currentTab)) {
+        state.currentTab = 'theory';
+      }
+      toggleMobileSidebar(false);
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navigateTopic(dir) {
+      const idx = TOPICS.findIndex((t) => t.id === state.currentTopicId);
+      const nextIdx = idx + dir;
+      if (nextIdx >= 0 && nextIdx < TOPICS.length) {
+        selectTopic(TOPICS[nextIdx].id);
+      }
+    }
+
+    function toggleMarkComplete() {
+      const id = state.currentTopicId;
+      const idx = state.completedTopics.indexOf(id);
+      if (idx === -1) {
+        state.completedTopics.push(id);
+        playChime('celebrate');
+        launchConfetti();
+        showToast('🎉 Đã đánh dấu hoàn thành bài học!', 'bg-mint-dark');
+      } else {
+        state.completedTopics.splice(idx, 1);
+        showToast('Đã bỏ đánh dấu hoàn thành', 'bg-gray-600');
+      }
+      saveState();
+      renderAll();
+    }
+
+    function confirmResetProgress() {
+      const modal = document.getElementById('custom-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('modal-confirm-btn').onclick = () => {
+        state.completedTopics = [];
+        saveState();
+        closeModal();
+        renderAll();
+        showToast('Đã đặt lại tiến độ học tập', 'bg-lavender-dark');
+      };
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('custom-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchTab(tab) {
+      state.currentTab = tab;
+      renderTabsAndContent();
+    }
+
+    function setRecallLevel(level) {
+      state.recallLevel = level;
+      renderTabsAndContent();
+    }
+
+    /* =====================================================================
+       RENDER HERO, TABS & NỘI DUNG
+       ===================================================================== */
+    function renderAll() {
+      renderSidebar();
+      const topic = TOPICS.find((t) => t.id === state.currentTopicId);
+      const idx = TOPICS.findIndex((t) => t.id === state.currentTopicId);
+
+      // Hero
+      document.getElementById('hero-icon').textContent = topic.icon;
+      document.getElementById('hero-title').textContent = topic.title;
+      document.getElementById('hero-subtitle').textContent = topic.subtitle;
+      document.getElementById('hero-badge').textContent = topic.isRevision ? 'Ôn tập tổng hợp' : `Nhóm ${topic.group}`;
+      document.getElementById('mobile-header-title').textContent = topic.title;
+
+      const isDone = state.completedTopics.includes(topic.id);
+      document.getElementById('hero-done-badge').classList.toggle('hidden', !isDone);
+      document.getElementById('mark-complete-btn').textContent = isDone ? '↺ Bỏ đánh dấu' : '✓ Đánh dấu xong';
+
+      // Prev / Next
+      document.getElementById('prev-topic-btn').disabled = idx === 0;
+      document.getElementById('next-topic-btn').disabled = idx === TOPICS.length - 1;
+      document.getElementById('prev-topic-label').textContent = idx > 0 ? TOPICS[idx - 1].title.split(':')[0] : 'Bài trước';
+      document.getElementById('next-topic-label').textContent = idx < TOPICS.length - 1 ? TOPICS[idx + 1].title.split(':')[0] : 'Bài tiếp theo';
+
+      // Ẩn/hiện tab bar nếu là Revision
+      document.getElementById('tabs-bar').classList.toggle('hidden', topic.isRevision);
+
+      renderTabsAndContent();
+    }
+
+    function renderTabsAndContent() {
+      const topic = TOPICS.find((t) => t.id === state.currentTopicId);
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const isActive = btn.dataset.tab === state.currentTab;
+        btn.className = `tab-btn px-4 sm:px-5 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 ${
+          isActive
+            ? 'bg-gradient-to-r from-lavender-dark to-purple-500 text-white shadow-sm'
+            : 'text-gray-600 hover:bg-lavender-light/60'
+        }`;
+      });
+
+      const container = document.getElementById('tab-content');
+      container.classList.remove('fade-in');
+      void container.offsetWidth; // trigger reflow
+      container.classList.add('fade-in');
+
+      if (state.currentTab === 'theory' && !topic.isRevision) {
+        container.innerHTML = renderTheoryHTML(topic);
+      } else if (state.currentTab === 'recall' && !topic.isRevision) {
+        container.innerHTML = renderRecallHTML(topic);
+      } else {
+        container.innerHTML = renderExercisesHTML(topic);
+      }
+    }
+
+    /* ---------------- 1. TAB LÝ THUYẾT ---------------- */
+    function renderTheoryHTML(topic) {
+      const { usages, formulas, notes, signals } = topic.theory;
+      return `
+        <div class="space-y-6">
+          <!-- Công thức -->
+          <div class="pastel-card p-5 sm:p-6 bg-gradient-to-br from-white to-sky-light/40">
+            <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-sky-light text-sky-dark flex items-center justify-center">📐</span>
+              Công thức cấu tạo
+            </h3>
+            <div class="grid gap-3 sm:grid-cols-2">
+              ${formulas.map((f) => `
+                <div class="p-3.5 rounded-2xl bg-white border border-sky/50 shadow-xs">
+                  <div class="text-xs font-bold text-sky-dark mb-1">${f.type}</div>
+                  <div class="text-sm sm:text-base font-bold text-gray-800 font-mono break-words">${f.formula}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Cách dùng & Ví dụ -->
+          <div class="pastel-card p-5 sm:p-6">
+            <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-mint-light text-mint-dark flex items-center justify-center">💡</span>
+              Cách dùng & Ví dụ song ngữ
+            </h3>
+            <div class="space-y-3">
+              ${usages.map((u) => `
+                <div class="p-4 rounded-2xl bg-cream border border-lavender/30 flex items-start gap-3">
+                  <span class="text-2xl shrink-0 mt-0.5">${u.icon}</span>
+                  <div>
+                    <div class="text-sm font-bold text-gray-800 mb-1">${u.title}</div>
+                    <div class="text-sm font-semibold text-lavender-dark italic">"${u.en}"</div>
+                    <div class="text-xs font-medium text-gray-500 mt-0.5">→ ${u.vi}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Dấu hiệu nhận biết & Lưu ý -->
+          <div class="grid gap-6 md:grid-cols-2">
+            <div class="pastel-card p-5 sm:p-6 bg-gradient-to-br from-white to-peach-light/40">
+              <h3 class="text-base font-bold text-gray-800 mb-3 flex items-center gap-2">
+                <span>🔍</span> Dấu hiệu nhận biết
+              </h3>
+              <div class="flex flex-wrap gap-2">
+                ${signals.map((s) => `
+                  <span class="text-xs font-bold px-3 py-1.5 rounded-full bg-white border border-peach text-peach-dark shadow-xs">${s}</span>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="pastel-card p-5 sm:p-6 bg-gradient-to-br from-white to-blush-light/40">
+              <h3 class="text-base font-bold text-gray-800 mb-3 flex items-center gap-2">
+                <span>📌</span> Lưu ý chính tả / Mẹo nhớ
+              </h3>
+              <ul class="space-y-2 text-sm text-gray-700 font-medium list-disc pl-5">
+                ${notes.map((n) => `<li>${n}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------------- 2. TAB LUYỆN NHỚ (ACTIVE RECALL) ---------------- */
+    function renderRecallHTML(topic) {
+      const level = state.recallLevel;
+      const items = topic.recall[level] || [];
+      const levels = [
+        { id: 'easy', label: 'Dễ (1-3 từ)', icon: '🌱', desc: 'Điền từ khóa ngắn' },
+        { id: 'medium', label: 'Trung bình (4-6 từ)', icon: '🌿', desc: 'Điền cụm công thức/quy tắc' },
+        { id: 'hard', label: 'Khó (Cả mệnh đề)', icon: '🌳', desc: 'Điền định nghĩa/cấu trúc dài' },
+      ];
+
+      let blankCounter = 0;
+
+      return `
+        <div class="pastel-card p-5 sm:p-6">
+          <!-- Chọn cấp độ -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-lavender/30">
+            <div>
+              <h3 class="text-lg font-bold text-gray-800">🧠 Luyện nhớ lý thuyết (Active Recall)</h3>
+              <p class="text-xs text-gray-500 mt-0.5">Chạm hoặc di chuột vào <b>biểu tượng icon bên cạnh ô trống</b> để xem gợi ý liên tưởng!</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${levels.map((l) => `
+                <button onclick="setRecallLevel('${l.id}')"
+                  class="px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border ${
+                    level === l.id
+                      ? 'bg-lavender-dark text-white border-lavender-dark shadow-sm'
+                      : 'bg-cream text-gray-600 border-lavender/40 hover:bg-lavender-light'
+                  }">
+                  <span>${l.icon}</span> ${l.label}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Danh sách câu điền từ có Icon bên cạnh -->
+          <div class="space-y-4">
+            ${items.map((item, qIdx) => {
+              const parts = item.text.split('___');
+              let htmlStr = '';
+              parts.forEach((p, pIdx) => {
+                htmlStr += `<span>${p}</span>`;
+                if (pIdx < item.blanks.length) {
+                  const b = item.blanks[pIdx];
+                  const id = `recall-${blankCounter++}`;
+                  const widthClass = level === 'easy' ? 'w-32 sm:w-40' : level === 'medium' ? 'w-48 sm:w-64' : 'w-60 sm:w-80';
+                  htmlStr += `
+                    <span class="inline-flex items-center gap-1.5 mx-1 my-1 align-middle flex-wrap">
+                      <input type="text" id="${id}" data-answer="${b.answer.replace(/"/g, '&quot;')}"
+                        placeholder="Điền vào đây..."
+                        class="recall-input ${widthClass} px-3 py-1.5 rounded-xl text-sm font-bold text-gray-800" />
+                      <span tabindex="0" onclick="this.classList.toggle('active')"
+                        class="icon-tooltip-wrapper w-8 h-8 rounded-full bg-peach-light border border-peach flex items-center justify-center text-base cursor-pointer select-none shadow-xs">
+                        ${b.icon}
+                        <span class="icon-tooltip">💡 ${b.tip}</span>
+                      </span>
+                    </span>
+                  `;
+                }
+              });
+              return `
+                <div class="p-4 sm:p-5 rounded-2xl bg-cream/80 border border-lavender/30 text-sm sm:text-base font-medium leading-loose text-gray-800">
+                  <span class="inline-block w-6 h-6 rounded-full bg-lavender-light text-lavender-dark text-xs font-bold text-center leading-6 mr-2">${qIdx + 1}</span>
+                  ${htmlStr}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Nút hành động -->
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <button onclick="checkRecall()" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-mint-dark to-teal-500 text-white text-sm font-bold shadow-md hover:opacity-95 transition">
+              ✓ Kiểm tra đáp án
+            </button>
+            <button onclick="hintRecallFirstLetter()" class="px-4 py-2.5 rounded-2xl bg-peach-light text-peach-dark border border-peach text-sm font-bold hover:bg-peach/40 transition">
+              💡 Gợi ý chữ cái đầu
+            </button>
+            <button onclick="showRecallAnswers()" class="px-4 py-2.5 rounded-2xl bg-white text-gray-600 border border-gray-200 text-sm font-bold hover:bg-gray-50 transition">
+              👁️ Xem đáp án
+            </button>
+          </div>
+          <div id="recall-result" class="mt-4 text-sm font-bold"></div>
+        </div>
+      `;
+    }
+
+    function normalizeText(str) {
+      return (str || '').toLowerCase().trim().replace(/\s+/g, ' ');
+    }
+
+    function checkRecall() {
+      const inputs = document.querySelectorAll('.recall-input');
+      let correctCount = 0;
+      inputs.forEach((inp) => {
+        const user = normalizeText(inp.value);
+        const ans = normalizeText(inp.dataset.answer);
+        inp.classList.remove('correct', 'incorrect');
+        if (user === ans) {
+          inp.classList.add('correct');
+          correctCount++;
+        } else {
+          inp.classList.add('incorrect');
+        }
+      });
+
+      const res = document.getElementById('recall-result');
+      if (correctCount === inputs.length && inputs.length > 0) {
+        res.innerHTML = `<span class="text-mint-dark">🎉 Xuất sắc! Bạn đã trả lời đúng toàn bộ ${correctCount}/${inputs.length} ô trống!</span>`;
+        playChime('celebrate');
+        launchConfetti();
+      } else {
+        res.innerHTML = `<span class="text-blush-dark">Bạn đúng ${correctCount}/${inputs.length} ô. Thử xem icon gợi ý hoặc bấm "Gợi ý chữ cái đầu" nhé!</span>`;
+        playChime('wrong');
+      }
+    }
+
+    function hintRecallFirstLetter() {
+      document.querySelectorAll('.recall-input').forEach((inp) => {
+        if (!inp.classList.contains('correct')) {
+          const ans = inp.dataset.answer;
+          inp.value = ans.slice(0, Math.min(3, Math.ceil(ans.length / 3)));
+        }
+      });
+      showToast('Đã điền gợi ý chữ cái đầu!', 'bg-peach-dark');
+    }
+
+    function showRecallAnswers() {
+      document.querySelectorAll('.recall-input').forEach((inp) => {
+        inp.value = inp.dataset.answer;
+        inp.classList.remove('incorrect');
+        inp.classList.add('correct');
+      });
+      showToast('Đã hiển thị đáp án chuẩn!', 'bg-mint-dark');
+    }
+
+    /* ---------------- 3. TAB BÀI TẬP ÁP DỤNG ---------------- */
+    function renderExercisesHTML(topic) {
+      const isMCQ = topic.isMCQ;
+      return `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+            <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
+              <span>✍️</span> Bài tập áp dụng (${topic.exercises.length} câu)
+            </h3>
+            <span class="text-xs font-semibold text-gray-500 bg-white px-3 py-1 rounded-full border border-lavender/30">
+              ${isMCQ ? 'Chọn đáp án đúng nhất' : 'Chia động từ trong ngoặc (nhiều chỗ trống ngăn cách bằng "; ")'}
+            </span>
+          </div>
+
+          ${topic.exercises.map((ex, i) => `
+            <div class="pastel-card p-4 sm:p-5" id="ex-card-${i}">
+              <div class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-full bg-lavender-light text-lavender-dark text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm sm:text-base font-bold text-gray-800 mb-3">${ex.q}</p>
+
+                  ${isMCQ ? `
+                    <div class="grid sm:grid-cols-2 gap-2 mb-3">
+                      ${ex.options.map((opt) => `
+                        <label class="flex items-center gap-2 p-2.5 rounded-xl border border-lavender/40 bg-cream/60 hover:bg-lavender-light/40 cursor-pointer transition text-sm font-semibold">
+                          <input type="radio" name="mcq-${i}" value="${opt.replace(/"/g, '&quot;')}" class="accent-purple-600 w-4 h-4" />
+                          <span>${opt}</span>
+                        </label>
+                      `).join('')}
+                    </div>
+                  ` : `
+                    <div class="flex flex-col sm:flex-row gap-2 mb-3">
+                      <input type="text" id="ex-input-${i}" placeholder="Nhập đáp án của bạn..."
+                        class="flex-1 px-4 py-2 rounded-xl border border-lavender/60 bg-cream focus:bg-white focus:outline-none focus:ring-2 focus:ring-lavender text-sm font-bold text-gray-800 transition" />
+                    </div>
+                  `}
+
+                  <!-- Nút Gợi ý & Kiểm tra -->
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="checkSingleExercise(${i})" class="px-4 py-1.5 rounded-xl bg-mint-light hover:bg-mint/60 text-mint-dark text-xs font-bold transition">
+                      ✓ Kiểm tra
+                    </button>
+                    <button onclick="toggleHint(${i})" class="px-4 py-1.5 rounded-xl bg-peach-light hover:bg-peach/60 text-peach-dark text-xs font-bold transition">
+                      💡 Gợi ý
+                    </button>
+                  </div>
+
+                  <!-- Khung Gợi ý thông minh -->
+                  <div id="ex-hint-${i}" class="hidden mt-3 p-3 rounded-2xl bg-peach-light/70 border border-peach text-xs sm:text-sm font-medium text-peach-dark fade-in">
+                    <strong>💡 Gợi ý tư duy:</strong> ${ex.hint}
+                  </div>
+
+                  <!-- Khung Giải thích đáp án -->
+                  <div id="ex-explain-${i}" class="hidden mt-3 p-3 rounded-2xl text-xs sm:text-sm font-medium fade-in"></div>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function toggleHint(i) {
+      document.getElementById(`ex-hint-${i}`).classList.toggle('hidden');
+    }
+
+    function checkSingleExercise(i) {
+      const topic = TOPICS.find((t) => t.id === state.currentTopicId);
+      const ex = topic.exercises[i];
+      const box = document.getElementById(`ex-explain-${i}`);
+      let userVal = '';
+
+      if (topic.isMCQ) {
+        const checked = document.querySelector(`input[name="mcq-${i}"]:checked`);
+        if (!checked) {
+          showToast('Bạn hãy chọn 1 đáp án trước nhé!', 'bg-peach-dark');
+          return;
+        }
+        userVal = checked.value;
+      } else {
+        userVal = document.getElementById(`ex-input-${i}`).value;
+      }
+
+      const isCorrect = normalizeText(userVal) === normalizeText(ex.answer);
+      box.classList.remove('hidden', 'bg-mint-light', 'text-mint-dark', 'border-mint', 'bg-blush-light', 'text-blush-dark', 'border-blush');
+      box.classList.add('border');
+
+      if (isCorrect) {
+        box.classList.add('bg-mint-light', 'text-mint-dark', 'border-mint');
+        box.innerHTML = `<strong>🎉 Chính xác!</strong> Đáp án: <u>${ex.answer}</u><br/>${ex.explain}`;
+        playChime('success');
+      } else {
+        box.classList.add('bg-blush-light', 'text-blush-dark', 'border-blush');
+        box.innerHTML = `<strong>❌ Chưa đúng rồi!</strong> Đáp án đúng là: <u>${ex.answer}</u><br/>${ex.explain}`;
+        playChime('wrong');
+      }
+    }
+
+    // Khởi chạy ứng dụng khi tải xong
+    window.onload = function () {
+      renderAll();
+    };
+  </script>
+</body>
+</html>
